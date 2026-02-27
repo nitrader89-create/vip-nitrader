@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>VIP NITRADER HACK</title>
+
+<style>
+html,body{
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+background:#000;
+font-family:Arial;
+overflow:hidden;
+}
+
+iframe{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+border:none;
+}
+
+/* box */
+#main-box{
+position:fixed;
+top:22%;
+left:8%;
+width:165px;
+padding:6px;
+border-radius:20px;
+background:linear-gradient(90deg,#ff0000,#8b0000,#ff0000,#8b0000,#ff0000);
+background-size:300% 300%;
+animation:borderRun 1.5s linear infinite;
+z-index:999999;
+cursor:grab;
+box-shadow:0 0 10px #ff0000,0 0 18px #8b0000;
+}
+
+@keyframes borderRun{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+#inner-box{
+background:#050c16;
+border-radius:16px;
+padding:10px;
+}
+
+/* login */
+
+#login-view{text-align:center;}
+
+.login-input{
+width:100%;
+padding:11px 8px;
+background:transparent;
+border:2px solid #2fd8ff;
+border-radius:12px;
+color:#fff;
+font-size:13px;
+outline:none;
+box-sizing:border-box;
+}
+
+.ok-btn{
+margin-top:8px;
+width:100%;
+padding:10px 0;
+border:none;
+border-radius:14px;
+background:#18e9ff;
+font-size:15px;
+font-weight:900;
+color:#000;
+cursor:pointer;
+}
+
+.tg-btn{
+display:block;
+margin-top:6px;
+padding:7px 0;
+background:#2AABEE;
+color:#fff;
+font-size:12px;
+font-weight:700;
+border-radius:8px;
+text-decoration:none;
+}
+
+/* display */
+
+#display-area{display:none;text-align:center;color:#fff;}
+
+#hack-title{
+font-size:11px;
+letter-spacing:1px;
+color:#9fdcff;
+margin-bottom:2px;
+font-weight:700;
+}
+
+#result-text{
+font-size:28px;
+font-weight:900;
+margin:2px 0;
+}
+
+.num-tag{
+font-size:36px;
+font-weight:900;
+line-height:36px;
+margin-top:4px;
+}
+
+.green{color:#00ff6a;}
+.red{color:#ff3b3b;}
+.violet{color:#b36bff;}
+
+/* 🔴 timer size increased */
+#timer{
+font-size:16px;        /* আগে 11px ছিল */
+font-weight:800;
+margin-top:4px;
+color:#ffffff;
+}
+
+.progress-bg{
+width:100%;
+height:4px;
+background:#222;
+margin-top:4px;
+border-radius:4px;
+overflow:hidden;
+}
+.progress-fill{
+height:100%;
+width:100%;
+background:#ff0000;
+}
+</style>
+</head>
+<body>
+
+<iframe src="https://www.tigro333.com/#/register?invitationCode=12776332727"></iframe>
+
+<div id="main-box">
+<div id="inner-box">
+
+<div id="login-view">
+<input id="passKey" class="login-input" type="password" placeholder="Password">
+<button id="startBtn" class="ok-btn">OK</button>
+<a class="tg-btn" href="https://t.me/NITRADER89" target="_blank">Join Telegram</a>
+</div>
+
+<div id="display-area">
+<div id="hack-title">VIP NITRADER HACK</div>
+<div id="result-text">WAIT</div>
+<div id="single-num" class="num-tag">0</div>
+
+<div id="timer">30</div>
+
+<div class="progress-bg">
+<div id="progress" class="progress-fill"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+/* drag */
+const box=document.getElementById("main-box");
+let drag=false,ox=0,oy=0;
+
+box.addEventListener("mousedown",e=>{
+drag=true;ox=e.clientX-box.offsetLeft;oy=e.clientY-box.offsetTop;
+});
+document.addEventListener("mousemove",e=>{
+if(!drag)return;
+box.style.left=e.clientX-ox+"px";
+box.style.top=e.clientY-oy+"px";
+});
+document.addEventListener("mouseup",()=>drag=false);
+
+box.addEventListener("touchstart",e=>{
+drag=true;
+ox=e.touches[0].clientX-box.offsetLeft;
+oy=e.touches[0].clientY-box.offsetTop;
+});
+document.addEventListener("touchmove",e=>{
+if(!drag)return;
+box.style.left=e.touches[0].clientX-ox+"px";
+box.style.top=e.touches[0].clientY-oy+"px";
+});
+document.addEventListener("touchend",()=>drag=false);
+
+/* login */
+
+const loginView=document.getElementById("login-view");
+const displayArea=document.getElementById("display-area");
+const passKey=document.getElementById("passKey");
+const startBtn=document.getElementById("startBtn");
+
+function buildKey(){
+return ['V','I','P','N','I','9','9'].join('');
+}
+
+startBtn.onclick=()=>{
+if(passKey.value===buildKey()){
+loginView.style.display="none";
+displayArea.style.display="block";
+updateSignal();
+setInterval(updateSignal,200);
+}else{
+alert("Wrong password");
+}
+};
+
+/* same signal */
+
+const resultText=document.getElementById("result-text");
+const singleNum=document.getElementById("single-num");
+const timerBox=document.getElementById("timer");
+const progress=document.getElementById("progress");
+
+let lastBlock=-1;
+
+function colorOf(n){
+if(n===0 || n===5) return "violet";
+if(n%2===1) return "green";
+return "red";
+}
+
+function updateSignal(){
+
+const now=new Date();
+const sec=now.getSeconds();
+const remain=sec>=30?60-sec:30-sec;
+
+const block=Math.floor(now.getTime()/30000);
+
+if(block!==lastBlock){
+lastBlock=block;
+
+let seed=(block*9301+49297)%233280;
+let num=seed%10;
+
+let bs=num>=5?"BIG":"SMALL";
+
+resultText.innerText=bs;
+resultText.style.color=bs==="BIG"?"#00ffcc":"#ff55ff";
+
+singleNum.className="num-tag "+colorOf(num);
+singleNum.innerText=num;
+}
+
+timerBox.innerText=remain;
+progress.style.width=(remain/30)*100+"%";
+}
+</script>
+
+</body>
+</html>
